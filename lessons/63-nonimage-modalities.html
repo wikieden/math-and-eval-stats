@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 63 章 · 非图像模态的表示：点云的置换不变、体素与稀疏卷积、STFT 与 Mel、触觉阵列、本体感受的归一化 · 数学与实验统计</title>
+<meta name="description" content="一堆点没有顺序，网络怎么保证“打乱顺序输出不变”？PointNet 的 max pooling 为什么只靠几个“关键点”？一个 LiDAR 场景体素化以后有多少格是空的，稀疏卷积省在哪？一秒音频变成多少帧频谱，Mel 刻度在压缩什么？触觉阵列、关节角度这些数字进网络前要怎么处理？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/63-nonimage-modalities.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 63 章 · 非图像模态的表示：点云的置换不变、体素与稀疏卷积、STFT 与 Mel、触觉阵列、本体感受的归一化 · 数学与实验统计">
+<meta property="og:description" content="一堆点没有顺序，网络怎么保证“打乱顺序输出不变”？PointNet 的 max pooling 为什么只靠几个“关键点”？一个 LiDAR 场景体素化以后有多少格是空的，稀疏卷积省在哪？一秒音频变成多少帧频谱，Mel 刻度在压缩什么？触觉阵列、关节角度这些数字进网络前要怎么处理？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/63-nonimage-modalities.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 63 章 · 非图像模态的表示：点云的置换不变、体素与稀疏卷积、STFT 与 Mel、触觉阵列、本体感受的归一化 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 63 章 · 非图像模态的表示：点云的置换不变、体素与稀疏卷积、STFT 与 Mel、触觉阵列、本体感受的归一化 · 数学与实验统计">
+<meta name="twitter:description" content="一堆点没有顺序，网络怎么保证“打乱顺序输出不变”？PointNet 的 max pooling 为什么只靠几个“关键点”？一个 LiDAR 场景体素化以后有多少格是空的，稀疏卷积省在哪？一秒音频变成多少帧频谱，Mel 刻度在压缩什么？触觉阵列、关节角度这些数字进网络前要怎么处理？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

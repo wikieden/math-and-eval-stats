@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 13 章 · 多元微积分与自动微分：从机械臂雅可比到反向传播 · 数学与实验统计</title>
+<meta name="description" content="梯度、雅可比到底是什么，和机械臂&quot;关节转一点、末端动多少&quot;有什么关系？链式法则为什么就是矩阵相乘？PyTorch 的 backward() 在一张计算图上做了什么，为什么训练用反向模式？怎么检查自己算的导数对不对？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/13-calculus-autodiff.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 13 章 · 多元微积分与自动微分：从机械臂雅可比到反向传播 · 数学与实验统计">
+<meta property="og:description" content="梯度、雅可比到底是什么，和机械臂&quot;关节转一点、末端动多少&quot;有什么关系？链式法则为什么就是矩阵相乘？PyTorch 的 backward() 在一张计算图上做了什么，为什么训练用反向模式？怎么检查自己算的导数对不对？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/13-calculus-autodiff.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 13 章 · 多元微积分与自动微分：从机械臂雅可比到反向传播 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 13 章 · 多元微积分与自动微分：从机械臂雅可比到反向传播 · 数学与实验统计">
+<meta name="twitter:description" content="梯度、雅可比到底是什么，和机械臂&quot;关节转一点、末端动多少&quot;有什么关系？链式法则为什么就是矩阵相乘？PyTorch 的 backward() 在一张计算图上做了什么，为什么训练用反向模式？怎么检查自己算的导数对不对？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

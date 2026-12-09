@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 36 章 · CNN 训练的数学：卷积的反向传播、转置卷积、Xavier / He 初始化、BatchNorm 的梯度、残差的梯度流 · 数学与实验统计</title>
+<meta name="description" content="卷积层的梯度怎么算，为什么&quot;反向是转置&quot;？转置卷积（反卷积）的输出尺寸怎么算？He 初始化的 2/n 是怎么推出来的？BatchNorm 的梯度有什么特殊结构？残差连接为什么能让 100 层的网络训得动？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/36-cnn-training.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 36 章 · CNN 训练的数学：卷积的反向传播、转置卷积、Xavier / He 初始化、BatchNorm 的梯度、残差的梯度流 · 数学与实验统计">
+<meta property="og:description" content="卷积层的梯度怎么算，为什么&quot;反向是转置&quot;？转置卷积（反卷积）的输出尺寸怎么算？He 初始化的 2/n 是怎么推出来的？BatchNorm 的梯度有什么特殊结构？残差连接为什么能让 100 层的网络训得动？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/36-cnn-training.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 36 章 · CNN 训练的数学：卷积的反向传播、转置卷积、Xavier / He 初始化、BatchNorm 的梯度、残差的梯度流 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 36 章 · CNN 训练的数学：卷积的反向传播、转置卷积、Xavier / He 初始化、BatchNorm 的梯度、残差的梯度流 · 数学与实验统计">
+<meta name="twitter:description" content="卷积层的梯度怎么算，为什么&quot;反向是转置&quot;？转置卷积（反卷积）的输出尺寸怎么算？He 初始化的 2/n 是怎么推出来的？BatchNorm 的梯度有什么特殊结构？残差连接为什么能让 100 层的网络训得动？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

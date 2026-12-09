@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 18 章 · 3D 旋转与刚体变换：动作里的姿态该用什么表示 · 数学与实验统计</title>
+<meta name="description" content="旋转矩阵有哪些性质，为什么乘法顺序不能换？欧拉角的&quot;万向锁&quot;是怎么回事？四元数为什么有 q 和 −q 两个？网络要输出姿态时，为什么推荐 6D 表示？相机、机械臂、世界几个坐标系之间的点怎么换算？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/18-rotations-rigid-transforms.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 18 章 · 3D 旋转与刚体变换：动作里的姿态该用什么表示 · 数学与实验统计">
+<meta property="og:description" content="旋转矩阵有哪些性质，为什么乘法顺序不能换？欧拉角的&quot;万向锁&quot;是怎么回事？四元数为什么有 q 和 −q 两个？网络要输出姿态时，为什么推荐 6D 表示？相机、机械臂、世界几个坐标系之间的点怎么换算？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/18-rotations-rigid-transforms.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 18 章 · 3D 旋转与刚体变换：动作里的姿态该用什么表示 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 18 章 · 3D 旋转与刚体变换：动作里的姿态该用什么表示 · 数学与实验统计">
+<meta name="twitter:description" content="旋转矩阵有哪些性质，为什么乘法顺序不能换？欧拉角的&quot;万向锁&quot;是怎么回事？四元数为什么有 q 和 −q 两个？网络要输出姿态时，为什么推荐 6D 表示？相机、机械臂、世界几个坐标系之间的点怎么换算？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

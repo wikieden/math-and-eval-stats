@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 45 章 · MoE 的数学：门控与 top-k、负载均衡损失、无辅助损失的偏置、容量因子、专家并行的通信量 · 数学与实验统计</title>
+<meta name="description" content="混合专家模型（MoE）怎么决定一个 token 交给哪几个专家？为什么需要负载均衡，辅助损失 N·Σf·P 为什么在均匀时最小？DeepSeek-V3 的“无辅助损失”偏置是怎么调的？容量因子设多大才不丢 token？专家并行每层要传多少数据？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/45-moe-math.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 45 章 · MoE 的数学：门控与 top-k、负载均衡损失、无辅助损失的偏置、容量因子、专家并行的通信量 · 数学与实验统计">
+<meta property="og:description" content="混合专家模型（MoE）怎么决定一个 token 交给哪几个专家？为什么需要负载均衡，辅助损失 N·Σf·P 为什么在均匀时最小？DeepSeek-V3 的“无辅助损失”偏置是怎么调的？容量因子设多大才不丢 token？专家并行每层要传多少数据？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/45-moe-math.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 45 章 · MoE 的数学：门控与 top-k、负载均衡损失、无辅助损失的偏置、容量因子、专家并行的通信量 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 45 章 · MoE 的数学：门控与 top-k、负载均衡损失、无辅助损失的偏置、容量因子、专家并行的通信量 · 数学与实验统计">
+<meta name="twitter:description" content="混合专家模型（MoE）怎么决定一个 token 交给哪几个专家？为什么需要负载均衡，辅助损失 N·Σf·P 为什么在均匀时最小？DeepSeek-V3 的“无辅助损失”偏置是怎么调的？容量因子设多大才不丢 token？专家并行每层要传多少数据？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

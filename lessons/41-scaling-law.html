@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 41 章 · Scaling law：幂律与 log-log 拟合、Kaplan 与 Chinchilla、计算最优、6ND、外推误差 · 数学与实验统计</title>
+<meta name="description" content="loss 随算力、参数、数据下降的&quot;幂律&quot;是什么意思，怎么拟合？为什么拟合时不可约 loss 不能忘？Kaplan 和 Chinchilla 为什么给出了不同的&quot;最优模型大小&quot;？训练一次要多少 FLOPs？从小实验外推到大模型，误差会放大多少？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/41-scaling-law.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 41 章 · Scaling law：幂律与 log-log 拟合、Kaplan 与 Chinchilla、计算最优、6ND、外推误差 · 数学与实验统计">
+<meta property="og:description" content="loss 随算力、参数、数据下降的&quot;幂律&quot;是什么意思，怎么拟合？为什么拟合时不可约 loss 不能忘？Kaplan 和 Chinchilla 为什么给出了不同的&quot;最优模型大小&quot;？训练一次要多少 FLOPs？从小实验外推到大模型，误差会放大多少？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/41-scaling-law.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 41 章 · Scaling law：幂律与 log-log 拟合、Kaplan 与 Chinchilla、计算最优、6ND、外推误差 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 41 章 · Scaling law：幂律与 log-log 拟合、Kaplan 与 Chinchilla、计算最优、6ND、外推误差 · 数学与实验统计">
+<meta name="twitter:description" content="loss 随算力、参数、数据下降的&quot;幂律&quot;是什么意思，怎么拟合？为什么拟合时不可约 loss 不能忘？Kaplan 和 Chinchilla 为什么给出了不同的&quot;最优模型大小&quot;？训练一次要多少 FLOPs？从小实验外推到大模型，误差会放大多少？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

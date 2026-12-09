@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 12 章 · 线代二：SVD、低秩近似与 LoRA、最小二乘、条件数 · 数学与实验统计</title>
+<meta name="description" content="任何矩阵都能拆成&quot;旋转 · 拉伸 · 旋转&quot;吗？LoRA 为什么只用 0.4% 的参数就能微调一个大矩阵？拟合直线的&quot;最小二乘&quot;在几何上是什么？为什么有的方程组，输入差万分之一，答案就差十万八千里？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/12-svd-least-squares.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 12 章 · 线代二：SVD、低秩近似与 LoRA、最小二乘、条件数 · 数学与实验统计">
+<meta property="og:description" content="任何矩阵都能拆成&quot;旋转 · 拉伸 · 旋转&quot;吗？LoRA 为什么只用 0.4% 的参数就能微调一个大矩阵？拟合直线的&quot;最小二乘&quot;在几何上是什么？为什么有的方程组，输入差万分之一，答案就差十万八千里？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/12-svd-least-squares.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 12 章 · 线代二：SVD、低秩近似与 LoRA、最小二乘、条件数 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 12 章 · 线代二：SVD、低秩近似与 LoRA、最小二乘、条件数 · 数学与实验统计">
+<meta name="twitter:description" content="任何矩阵都能拆成&quot;旋转 · 拉伸 · 旋转&quot;吗？LoRA 为什么只用 0.4% 的参数就能微调一个大矩阵？拟合直线的&quot;最小二乘&quot;在几何上是什么？为什么有的方程组，输入差万分之一，答案就差十万八千里？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

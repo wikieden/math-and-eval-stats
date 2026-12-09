@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 44 章 · 训练稳定性：logit 漂移与 z-loss、QK-norm、梯度裁剪、低精度格式与缩放因子 · 数学与实验统计</title>
+<meta name="description" content="大模型训练里 loss 突然飙升（spike）常见的数学原因是什么？为什么交叉熵看不见 logits 整体变大，z-loss 却看得见？QK-norm 怎么给注意力 logit 加上限？梯度裁剪为什么按全局范数？bf16、fp16、fp8 的数值范围各是多少，fp8 训练为什么一定要缩放因子？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/44-training-stability.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 44 章 · 训练稳定性：logit 漂移与 z-loss、QK-norm、梯度裁剪、低精度格式与缩放因子 · 数学与实验统计">
+<meta property="og:description" content="大模型训练里 loss 突然飙升（spike）常见的数学原因是什么？为什么交叉熵看不见 logits 整体变大，z-loss 却看得见？QK-norm 怎么给注意力 logit 加上限？梯度裁剪为什么按全局范数？bf16、fp16、fp8 的数值范围各是多少，fp8 训练为什么一定要缩放因子？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/44-training-stability.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 44 章 · 训练稳定性：logit 漂移与 z-loss、QK-norm、梯度裁剪、低精度格式与缩放因子 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 44 章 · 训练稳定性：logit 漂移与 z-loss、QK-norm、梯度裁剪、低精度格式与缩放因子 · 数学与实验统计">
+<meta name="twitter:description" content="大模型训练里 loss 突然飙升（spike）常见的数学原因是什么？为什么交叉熵看不见 logits 整体变大，z-loss 却看得见？QK-norm 怎么给注意力 logit 加上限？梯度裁剪为什么按全局范数？bf16、fp16、fp8 的数值范围各是多少，fp8 训练为什么一定要缩放因子？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

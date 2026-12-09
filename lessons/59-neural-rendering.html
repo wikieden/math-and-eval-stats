@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 59 章 · 神经场景表示：体渲染积分与 α 合成、NeRF 的位置编码、3DGS 的投影与球谐颜色 · 数学与实验统计</title>
+<meta name="description" content="NeRF 渲染一个像素时，沿射线到底在算什么积分？离散化时为什么用 1 − e^−σδ 而不是 σδ？为什么要把坐标先编码成一堆正弦？3D Gaussian Splatting 怎么把一个三维高斯变成图像上的一个椭圆？颜色为什么要用球谐函数？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/59-neural-rendering.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 59 章 · 神经场景表示：体渲染积分与 α 合成、NeRF 的位置编码、3DGS 的投影与球谐颜色 · 数学与实验统计">
+<meta property="og:description" content="NeRF 渲染一个像素时，沿射线到底在算什么积分？离散化时为什么用 1 − e^−σδ 而不是 σδ？为什么要把坐标先编码成一堆正弦？3D Gaussian Splatting 怎么把一个三维高斯变成图像上的一个椭圆？颜色为什么要用球谐函数？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/59-neural-rendering.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 59 章 · 神经场景表示：体渲染积分与 α 合成、NeRF 的位置编码、3DGS 的投影与球谐颜色 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 59 章 · 神经场景表示：体渲染积分与 α 合成、NeRF 的位置编码、3DGS 的投影与球谐颜色 · 数学与实验统计">
+<meta name="twitter:description" content="NeRF 渲染一个像素时，沿射线到底在算什么积分？离散化时为什么用 1 − e^−σδ 而不是 σδ？为什么要把坐标先编码成一堆正弦？3D Gaussian Splatting 怎么把一个三维高斯变成图像上的一个椭圆？颜色为什么要用球谐函数？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 46 章 · 分布式训练账本：显存四项、ZeRO 分片、激活显存、all-reduce 通信量、流水线气泡 · 数学与实验统计</title>
+<meta name="description" content="训练一个 7B 模型，显存都花在哪？为什么说“每个参数 16 字节”？ZeRO 的三个阶段各省了什么？激活显存为什么随序列长度平方涨？数据并行同步梯度要传多少数据？流水线并行的“气泡”有多大？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/46-distributed-ledger.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 46 章 · 分布式训练账本：显存四项、ZeRO 分片、激活显存、all-reduce 通信量、流水线气泡 · 数学与实验统计">
+<meta property="og:description" content="训练一个 7B 模型，显存都花在哪？为什么说“每个参数 16 字节”？ZeRO 的三个阶段各省了什么？激活显存为什么随序列长度平方涨？数据并行同步梯度要传多少数据？流水线并行的“气泡”有多大？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/46-distributed-ledger.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 46 章 · 分布式训练账本：显存四项、ZeRO 分片、激活显存、all-reduce 通信量、流水线气泡 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 46 章 · 分布式训练账本：显存四项、ZeRO 分片、激活显存、all-reduce 通信量、流水线气泡 · 数学与实验统计">
+<meta name="twitter:description" content="训练一个 7B 模型，显存都花在哪？为什么说“每个参数 16 字节”？ZeRO 的三个阶段各省了什么？激活显存为什么随序列长度平方涨？数据并行同步梯度要传多少数据？流水线并行的“气泡”有多大？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

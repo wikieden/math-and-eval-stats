@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 49 章 · 量化的数学：scale 与 zero point、舍入误差、离群值、SmoothQuant、GPTQ 的误差补偿、FP4 · 数学与实验统计</title>
+<meta name="description" content="把 bf16 的权重压成 4 bit，scale 和 zero point 怎么定？舍入误差有多大？为什么一个离群值能毁掉整段的精度？SmoothQuant 怎么在不改变输出的前提下把激活变好量化？GPTQ 为什么比逐个四舍五入好？FP4 能表示哪些数？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/49-quantization.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 49 章 · 量化的数学：scale 与 zero point、舍入误差、离群值、SmoothQuant、GPTQ 的误差补偿、FP4 · 数学与实验统计">
+<meta property="og:description" content="把 bf16 的权重压成 4 bit，scale 和 zero point 怎么定？舍入误差有多大？为什么一个离群值能毁掉整段的精度？SmoothQuant 怎么在不改变输出的前提下把激活变好量化？GPTQ 为什么比逐个四舍五入好？FP4 能表示哪些数？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/49-quantization.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 49 章 · 量化的数学：scale 与 zero point、舍入误差、离群值、SmoothQuant、GPTQ 的误差补偿、FP4 · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 49 章 · 量化的数学：scale 与 zero point、舍入误差、离群值、SmoothQuant、GPTQ 的误差补偿、FP4 · 数学与实验统计">
+<meta name="twitter:description" content="把 bf16 的权重压成 4 bit，scale 和 zero point 怎么定？舍入误差有多大？为什么一个离群值能毁掉整段的精度？SmoothQuant 怎么在不改变输出的前提下把激活变好量化？GPTQ 为什么比逐个四舍五入好？FP4 能表示哪些数？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

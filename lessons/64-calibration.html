@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 64 章 · 多传感器标定与对齐：手眼标定 AX = XB、时间同步与 SO(3) 插值、相机-激光雷达投影、BEVFusion · 数学与实验统计</title>
+<meta name="description" content="相机装在机械臂末端，怎么知道它相对末端的位姿？为什么“AX = XB”至少要两次转轴不平行的运动？激光雷达帧的时间戳落在两个 IMU 位姿之间，位置可以线性插，旋转为什么不行？10 毫秒的时间差、1° 的外参误差各会在图像上错开多少？BEVFusion 为什么要把所有传感器都搬到俯视图里再融合？">
+<link rel="canonical" href="https://wikieden.github.io/math-and-eval-stats/lessons/64-calibration.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 64 章 · 多传感器标定与对齐：手眼标定 AX = XB、时间同步与 SO(3) 插值、相机-激光雷达投影、BEVFusion · 数学与实验统计">
+<meta property="og:description" content="相机装在机械臂末端，怎么知道它相对末端的位姿？为什么“AX = XB”至少要两次转轴不平行的运动？激光雷达帧的时间戳落在两个 IMU 位姿之间，位置可以线性插，旋转为什么不行？10 毫秒的时间差、1° 的外参误差各会在图像上错开多少？BEVFusion 为什么要把所有传感器都搬到俯视图里再融合？">
+<meta property="og:url" content="https://wikieden.github.io/math-and-eval-stats/lessons/64-calibration.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 64 章 · 多传感器标定与对齐：手眼标定 AX = XB、时间同步与 SO(3) 插值、相机-激光雷达投影、BEVFusion · 数学与实验统计">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/math-and-eval-stats/og.png">
+<meta name="twitter:title" content="第 64 章 · 多传感器标定与对齐：手眼标定 AX = XB、时间同步与 SO(3) 插值、相机-激光雷达投影、BEVFusion · 数学与实验统计">
+<meta name="twitter:description" content="相机装在机械臂末端，怎么知道它相对末端的位姿？为什么“AX = XB”至少要两次转轴不平行的运动？激光雷达帧的时间戳落在两个 IMU 位姿之间，位置可以线性插，旋转为什么不行？10 毫秒的时间差、1° 的外参误差各会在图像上错开多少？BEVFusion 为什么要把所有传感器都搬到俯视图里再融合？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
